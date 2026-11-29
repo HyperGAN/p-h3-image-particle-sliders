@@ -164,3 +164,13 @@ Source: Apache-2.0. Shared core: MIT. These source licenses grant no H3 model ri
 Install the separate [cached native subproject](backends/ph3-native-scoped/README.md)
 for its Python API and isolated dependencies. Its CPU fixtures cover scoped
 initialization, exact FULL resume and RAW numerical inference.
+
+## Merge P-H3 Image adapters
+
+Install this package with its `merge` extra and run the core task on two or more native RAW exports.
+
+```sh
+particle-slider-merge --model p-h3-image --slider first.pt 0.6 --slider second.pt -0.35 --out combined.safetensors
+```
+
+The resulting single file stores each original particle bank, router and projection separately. Signed strengths scale independent contributions, and file size grows with the input weights. Open the result with `ph3_sliders.merge.attached_merge(host, path, model_identity=identity)` on the original caller-owned packed native host. Inside the context, `host.rollout(conditioning, seed, strength=alpha)` applies the merged delta across the ordinary coupled image/audio schedule. The source revision and all 208 projection names are checked on replay.
