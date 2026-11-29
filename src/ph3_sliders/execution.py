@@ -29,9 +29,11 @@ def require(value, message):
 
 def read_json(path):
     p = Path(path)
-    require(p.is_absolute() and not p.is_symlink() and p.suffix == '.json' and '..' not in p.parts,
+    require(p.is_absolute() and p.suffix == '.json' and '..' not in p.parts
+            and not p.is_symlink() and p.is_file(),
             'Literal absolute JSON metadata required')
-    raw = p.read_bytes()
+    with p.open('rb') as stream:
+        raw = stream.read(8 * 2**20 + 1)
     require(len(raw) <= 8 * 2**20, 'Bounded JSON metadata required')
     value = json.loads(raw, parse_constant=lambda x: (_ for _ in ()).throw(ValueError('Nonfinite JSON: ' + x)))
     require(isinstance(value, dict), 'JSON object required')
@@ -78,7 +80,14 @@ def validate_training(value):
     if value['prepared_entry'] is not None:
         pin = value['prepared_entry']
         require(isinstance(pin, dict) and set(pin) == {'path', 'bytes', 'sha256'}
-            and type(pin['bytes']) is int and pin['bytes'] > 0, 'Actual Root prepared-entry FullRecord required')
+            and isinstance(pin['path'], str) and type(pin['bytes']) is int and pin['bytes'] > 0,
+            'Actual Root prepared-entry FullRecord required')
+        entry, actual = read_json(pin['path'])
+        require(pin == actual, 'Prepared-entry bytes or SHA differ from the pinned file')
+        require(entry.get('schema') in ('Root-PH3-declared4-LR32-actual-ENTRY-and-pending-v1',
+                                        'Root-PH3-GPU0-bank32-actual-preparation-v1')
+                and entry.get('accepted') is True and entry.get('phase') == phase,
+                'Accepted fixed-bank prepared entry for the requested phase required')
     return dict(value, **rates)
 
 
