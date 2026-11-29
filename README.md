@@ -174,3 +174,8 @@ particle-slider-merge --model p-h3-image --slider first.pt 0.6 --slider second.p
 ```
 
 The resulting single file stores each original particle bank, router and projection separately. Signed strengths scale independent contributions, and file size grows with the input weights. Open the result with `ph3_sliders.merge.attached_merge(host, path, model_identity=identity)` on the original caller-owned packed native host. Inside the context, `host.rollout(conditioning, seed, strength=alpha)` applies the merged delta across the ordinary coupled image/audio schedule. The source revision and all 208 projection names are checked on replay.
+
+The original public `ph3-native-response095` RAW-v2 exports use the native
+INT8/BF16 base. These merge with other exports from their native precision
+cohort. The loader verifies the original backend source identity and each
+RAW digest, and retains the cohort in the merged file for host validation.
