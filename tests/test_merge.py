@@ -32,3 +32,13 @@ def test_rollout_attaches_normal_strength_owner_and_cleans_up(monkeypatch):
             assert host.adapter is union
             raise RuntimeError("cancel rollout")
     assert host.adapter is None
+
+
+def test_published_int8_native_union_refuses_mixed_raw_profile(tmp_path):
+    torch = pytest.importorskip("torch")
+    pytest.importorskip("particle_slider_merging.routed_union")
+    path = tmp_path / "raw.pt"
+    torch.save(dict(network={}, metadata={}, optimizer_network={}, weights="raw", ema_decay=None), path)
+    assert api._profile(path) == api.IDENTITY
+    with pytest.raises(ValueError, match="base precision"):
+        api._native(path, profile=api.PUBLISHED)
