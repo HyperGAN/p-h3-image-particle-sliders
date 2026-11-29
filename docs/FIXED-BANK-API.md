@@ -70,7 +70,9 @@ particle-slider plan --profile ph3-image-fixed-bank32 \
 ```
 
 `bank-check` uses Python's standard library, checks the exact declaration and
-loads no model. It accepts an unbound preparation receipt and reports that fact.
+loads no model. Omit the preparation receipt for an unbound plan. When supplied,
+the checker reads the pinned JSON and verifies its byte count, SHA-256,
+recognized preparation schema, accepted flag and matching bank arm.
 It does not claim admission, completion or a native proof. The common CLI's `train --check` starts the same allocation-free checker.
 
 ## Archived dispatch
