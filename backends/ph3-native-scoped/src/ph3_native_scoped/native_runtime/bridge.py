@@ -10,6 +10,7 @@ import copy,hashlib,json,math
 import torch
 from torch import nn
 from particlegan import get_recipe
+from particlegan.recipes import DEFAULT_RECIPE
 from particle_sliders.engine import ConditionalParticleGAN,PG_VERSION,PG_SOURCE_PROFILE
 from particle_sliders.engine import _hash
 from particle_sliders.backends import AdapterParameters,PreparedResponse,bind_native_gradient_checkpointing
@@ -60,7 +61,7 @@ class NativeResponse:
 class ConditionalCritic(nn.Module):
  """All native response coordinates followed by declared metadata conditions.
 
- The historical bounded critic is not used: shared095 requires unbounded raw
+ The historical bounded critic is not used: shared ParticleGAN requires unbounded raw
  logits. The original HNDL global-mix/manual-attention math stays unchanged.
  """
  score_bound=0.
@@ -83,18 +84,18 @@ def conditions(prepared,positions,device):
  return torch.tensor([[p.row.position/max(1,positions-1),float(p.row.path=='neutral'),float(p.row.path=='positive')]for p in prepared],device=device,dtype=torch.float32)
 
 def build_game(host,rows,*,lr,d_lr_mult,prior_lr_mult,seed=7,total_steps=128,identity):
- """Construct the actual shared095 game, with public recipe noise unchanged.
+ """Construct the actual shared ParticleGAN game, with public recipe noise unchanged.
 
  Callers construct host/adapter/init in an owned scoped RNG context. No model
  weights, previous teachers, optimizer packets or private trainer are loaded.
  """
- if total_steps!=128 or PG_VERSION!='0.11.1'or PG_SOURCE_PROFILE!='release-0.11.1':raise ValueError('fresh released ParticleGAN common128 cohort required')
+ if total_steps!=128 or PG_VERSION!='0.16.0'or PG_SOURCE_PROFILE!='release-0.16.0':raise ValueError('fresh released ParticleGAN common128 cohort required')
  backend=NativeResponse(host,host.adapter,identity=identity);prepared=[backend.prepare(row)for row in rows]
  if len(prepared)<2:raise ValueError('batch2 requires at leasttwo declared rows')
  condition=conditions(prepared,len(host.timesteps),host.device);width=prepared[0].target.shape[1]
  critic=ConditionalCritic(width,condition.shape[1],device=host.device)
- reference=get_recipe('bispf_optimized')
- game=ConditionalParticleGAN(backend,prepared,critic,conditions=condition,particles=backend.network.particles,response_domain='continuous_vector',response_scale=coordinate_scale(prepared),sigma=reference.observation_sigma,batch_size=2,seed=seed,total_steps=128,recipe_overrides=dict(lr=lr,d_lr_mult=d_lr_mult,prior_lr_mult=prior_lr_mult),pg_source_profile='release-0.11.1',penalty_input_domain='continuous')
+ reference=get_recipe(DEFAULT_RECIPE, ema_decay=0.0)
+ game=ConditionalParticleGAN(backend,prepared,critic,conditions=condition,particles=backend.network.particles,response_domain='continuous_vector',response_scale=coordinate_scale(prepared),sigma=reference.observation_sigma,batch_size=2,seed=seed,total_steps=128,recipe_overrides=dict(lr=lr,d_lr_mult=d_lr_mult,prior_lr_mult=prior_lr_mult),preset=DEFAULT_RECIPE,optimizer_dense_profile='recipe',pg_source_profile=PG_SOURCE_PROFILE,penalty_input_domain='continuous')
  if game.prior.z is not host.adapter.particles or game.prior.z.numel()!=512:raise RuntimeError('actual complete routed prior bank not owned by sharedgame')
  if game.recipe.observation_sigma!=reference.observation_sigma or game.sigma!=reference.observation_sigma:raise RuntimeError('public recipe/reference noise differs')
  return game

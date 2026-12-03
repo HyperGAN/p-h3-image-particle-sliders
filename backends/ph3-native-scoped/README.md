@@ -2,10 +2,13 @@
 
 This separate package exposes fresh initialization, exact FULL restore and
 RAW responses for the packed image-and-audio host. It pins Particle Sliders
-core 0.15.2, ParticleGAN 0.11.1, HNDL 0.10.0 and the reviewed Diffusers
+core 0.16.0, ParticleGAN 0.16.0, PyTorch 2.13 or later in the 2.x line,
+HNDL 0.10.0 and the reviewed Diffusers
 layout and scheduler. It verifies the installed source inventory and RECORD
 ownership. The [earlier fixed-bank results](../../LEARNING-RATES.md) retain
-their source provenance.
+their source provenance. Fresh Training uses ParticleGAN's stock Unified v17
+formulation with weight EMA disabled. For earlier scoped FULL and RAW packets,
+install the [original package revision](https://github.com/HyperGAN/p-h3-image-particle-sliders/tree/1e175422efa38831f1c816284ccb68f05d5aecdc/backends/ph3-native-scoped).
 
 ```sh
 python -m pip install './backends/ph3-native-scoped[test]'
