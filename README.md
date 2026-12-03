@@ -35,9 +35,10 @@ public rendering or establish control quality. See [learning-rate guidance](LEAR
 [historical portable options](https://github.com/HyperGAN/p-h3-image-particle-sliders/blob/cb6e01ec9357661c7de85ce879908e9a7335b164/docs/finished-output-rate.json) and
 [all32 pairs/40 first image intensities](docs/finished-output-decision.json).
 
-This checkout pins Particle Sliders core 0.15.2 and ParticleGAN 0.11.1.
+This checkout pins Particle Sliders core 0.16.0 and ParticleGAN 0.16.0.
 The [scoped native package](backends/ph3-native-scoped/README.md) supports
-fresh RAW-only use with the packed image and audio response. The archived
+fresh RAW-only use with the packed image and audio response
+and the stock Unified v17 formulation. The archived
 fixed-bank API requires its original source and pins.
 
 The measured training method is the original four-arm RAW32 bank.
@@ -80,9 +81,9 @@ unresolved. See [the license review](docs/LICENSE-REVIEW.md).
 
 ## Install and check
 
-Use a new Python >=3.11 environment. Install your selected CPU PyTorch >=2.6,<3
+Use a new Python >=3.11 environment. Install your selected CPU PyTorch >=2.13,<3
 build first, then install this project. This installs the shared core at a full
-Git commit and uses ParticleGAN 0.11.1. This product adds no
+Git commit and uses ParticleGAN 0.16.0. This product adds no
 Diffusers/Transformers native runtime or model weights. The shared package retains
 its own historical backend namespaces; none is invoked by this product.
 
