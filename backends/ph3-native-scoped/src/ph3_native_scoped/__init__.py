@@ -10,18 +10,16 @@ def configuration(**options):
 
 
 def save_prepared_cache(*args, **kwargs):
-    from .cache import save_prepared_cache as save
+    from ph3_native_paired import save_prepared_cache as save
 
     return save(*args, **kwargs)
 
 
 def open_training(*args, **kwargs):
-    from .api import Training
-
-    return Training(*args, **kwargs)
+    from ph3_native_paired import open_training as train
+    return train(*args, **kwargs)
 
 
 def open_inference(*args, **kwargs):
-    from .api import Inference
-
-    return Inference(*args, **kwargs)
+    from ph3_native_paired import open_inference as sample
+    return sample(*args, **kwargs)

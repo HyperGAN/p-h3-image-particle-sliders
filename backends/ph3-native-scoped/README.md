@@ -1,8 +1,7 @@
 # P-H3 Image scoped native runtime
 
 This separate package exposes fresh initialization, exact FULL restore and
-RAW responses for the packed image-and-audio host. It pins Particle Sliders
-core 0.16.0, ParticleGAN 0.16.0, PyTorch 2.13 or later in the 2.x line,
+RAW responses for the packed image-and-audio host. It uses a pinned Particle Sliders core with ParticleGAN 0.16.2, PyTorch 2.13 or later in the 2.x line,
 HNDL 0.10.0 and the reviewed Diffusers
 layout and scheduler. It verifies the installed source inventory and RECORD
 ownership. The [earlier fixed-bank results](../../LEARNING-RATES.md) retain
@@ -11,13 +10,13 @@ formulation with weight EMA disabled. For earlier scoped FULL and RAW packets,
 install the [original package revision](https://github.com/HyperGAN/p-h3-image-particle-sliders/tree/1e175422efa38831f1c816284ccb68f05d5aecdc/backends/ph3-native-scoped).
 
 ```sh
-python -m pip install './backends/ph3-native-scoped[test]'
+python -m pip install '.[native]' './backends/ph3-native-scoped[test]'
 python -m pip check
 ```
 
-## Optional installed-owner software check
+## Historical installed-owner software check
 
-The separate fixture is `tests/scoped_owner_check.py` within this subproject. Its name stays outside default pytest file discovery. The root project's existing `testpaths=["tests"]` and `pythonpath=["src"]` remain unchanged; this standalone helper is not folded into the root package or source-test context.
+The preceding 0.16.0 revision uses `tests/scoped_owner_check.py` within this subproject. Its original install is required for the following historical command. The current paired fixture is `tests/test_paired.py`. Its name stays outside default pytest file discovery. The root project's existing `testpaths=["tests"]` and `pythonpath=["src"]` remain unchanged; this standalone helper is not folded into the root package or source-test context.
 
 Select the fixture explicitly only in a genuine installed-helper wheel environment with the exact frozen compatible dependencies/provenance required above. Copy this exact fixture alone into an empty directory outside the repository, change into that directory, and use its installed Python3.12:
 
@@ -89,3 +88,9 @@ intended-effect and independent integrity checks. The archived fixed-schedule
 controls remain available for the admitted RAW profile. Adaptive gains are
 unmeasured. Set `PH3_ADAPTIVE_CORE_WHEEL` to the same wheel when running the
 installed synthetic fixture to include the adaptive checks.
+
+### Paired native training
+
+The current `ph3_native_scoped.open_training` and `ph3_sliders.open_training` select the paired cycle28 generator and stock ParticleGAN 0.16.2 for a fresh completed teacher cache. The APIs take the native host, cache, output directory, config, identity and owner admission shown above. Use `open_inference` with the returned paired RAW pin for replay. Use the historical 0.16.0 wheel and its original native dependencies for the earlier 128 × 4 bank FULL/RAWs.
+
+The native scheduler returns 96-channel image patch tokens and 32-channel audio tokens. The stock game receives the original coordinates and injects common noise in that space. The critic unpacks positions, extends audio with zero channels only at the shared encoder input, and gives every image and audio token one vote. The two modalities share all three spectral-normalized linear layers. The native tiny-host tests cover paired FULL continuation and RAW replay. Pretrained model effect and memory for the new bank are unmeasured.
