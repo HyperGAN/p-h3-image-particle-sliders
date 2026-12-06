@@ -35,7 +35,7 @@ public rendering or establish control quality. See [learning-rate guidance](LEAR
 [historical portable options](https://github.com/HyperGAN/p-h3-image-particle-sliders/blob/cb6e01ec9357661c7de85ce879908e9a7335b164/docs/finished-output-rate.json) and
 [all32 pairs/40 first image intensities](docs/finished-output-decision.json).
 
-This checkout pins Particle Sliders core 0.16.0 and ParticleGAN 0.16.0.
+Fresh scoped P-H3 training uses `anima-2b-v2` with ParticleGAN 0.16.2. The archived 0.16.0 scoped runtime remains available at commit `b2f6981`.
 The [scoped native package](backends/ph3-native-scoped/README.md) supports
 fresh RAW-only use with the packed image and audio response
 and the stock Unified v17 formulation. The archived
@@ -83,7 +83,7 @@ unresolved. See [the license review](docs/LICENSE-REVIEW.md).
 
 Use a new Python >=3.11 environment. Install your selected CPU PyTorch >=2.13,<3
 build first, then install this project. This installs the shared core at a full
-Git commit and uses ParticleGAN 0.16.0. This product adds no
+Git commit. The separately installed paired native trainer uses ParticleGAN 0.16.2. This product adds no
 Diffusers/Transformers native runtime or model weights. The shared package retains
 its own historical backend namespaces; none is invoked by this product.
 
