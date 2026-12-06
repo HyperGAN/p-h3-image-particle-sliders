@@ -36,7 +36,8 @@ def rollout(
     gate_plan=None, record_native_dose=False,
 ):
     """Return coupled image/audio latents and the actual native strengths used."""
-    if not isinstance(inference, Inference):
+    from ph3_native_paired import PairedInference
+    if not isinstance(inference, (Inference, PairedInference)):
         raise TypeError("an opened P-H3 Image RAW inference owner is required")
     inference.require_open()
     host = inference.host
@@ -52,12 +53,15 @@ def rollout(
         strengths, gate_trace = [], []
         gate = gate_plan._new_gate()
 
-    _admit(
-        inference.admission, operation="native-packed-scheduled-rollout",
-        cohort=inference.packet["cohort_id"], identity=inference.identity,
-        cache_identity=inference.packet["cache_identity"],
-        completed_steps=inference.packet["completed_steps"],
-    )
+    if isinstance(inference, PairedInference):
+        inference.admit("native-packed-scheduled-rollout")
+    else:
+        _admit(
+            inference.admission, operation="native-packed-scheduled-rollout",
+            cohort=inference.packet["cohort_id"], identity=inference.identity,
+            cache_identity=inference.packet["cache_identity"],
+            completed_steps=inference.packet["completed_steps"],
+        )
     image_scheduler, audio_scheduler = host.scheduler(), host.scheduler()
     sigmas = None
     if gate_plan is not None or record_native_dose:

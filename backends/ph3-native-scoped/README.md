@@ -10,7 +10,7 @@ formulation with weight EMA disabled. For earlier scoped FULL and RAW packets,
 install the [original package revision](https://github.com/HyperGAN/p-h3-image-particle-sliders/tree/1e175422efa38831f1c816284ccb68f05d5aecdc/backends/ph3-native-scoped).
 
 ```sh
-python -m pip install './backends/ph3-native-scoped[test]'
+python -m pip install '.[native]' './backends/ph3-native-scoped[test]'
 python -m pip check
 ```
 

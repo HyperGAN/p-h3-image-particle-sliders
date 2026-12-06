@@ -333,6 +333,33 @@ def open_training(
         yield session
 
 
+class PairedInference:
+    def __init__(self, host, adapter, binding, saved, owner_admission):
+        self.host, self.adapter = host, adapter
+        self.backend = NativeResponse(host, adapter, binding)
+        self.callback, self.saved = owner_admission, saved
+
+    def require_open(self):
+        if self.host.adapter is not self.adapter:
+            raise RuntimeError("The paired P-H3 inference owner has closed")
+
+    def admit(self, operation):
+        self.require_open()
+        _admit(
+            self.callback,
+            operation,
+            self.saved["binding"]["model"],
+            self.saved["cohort"],
+            self.saved["cache"],
+            self.saved["completed_steps"],
+        )
+
+    def response(self, row, *, strength=1.0):
+        self.admit("native-packed-response")
+        native_cache.validate_row(row, self.host)
+        return self.backend.response(row, strength).detach().clone()
+
+
 @contextmanager
 def open_inference(host, checkpoint, *, identity, owner_admission):
     saved = read_packet(checkpoint)
@@ -359,7 +386,7 @@ def open_inference(host, checkpoint, *, identity, owner_admission):
         raise ValueError("P-H3 paired RAW tensor inventory differs")
     adapter.load_state_dict(state, strict=True)
     with _attached(host, adapter.eval()), torch.no_grad():
-        yield NativeResponse(host, adapter, binding)
+        yield PairedInference(host, adapter, binding, saved, owner_admission)
 
 
 def save_prepared_cache(path, *, host, identity, config, prepared, teacher_origins, cache_id):

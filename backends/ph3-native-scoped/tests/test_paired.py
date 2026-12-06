@@ -74,3 +74,10 @@ def test_native_owner_pair_update_full_continue_and_raw_response(tmp_path):
         actual = use.response(rows[0].row, strength=1.0)
         torch.testing.assert_close(actual, y, atol=0, rtol=0)
         assert not torch.equal(actual, rows[0].neutral)
+        from ph3_native_scoped.scheduling import rollout
+
+        state, trace = rollout(use, neutral, 42, strength=0.3, step_gains=[1.0] * len(host.timesteps))
+        expected = host.rollout(neutral, 42, strength=0.3)
+        torch.testing.assert_close(state.image, expected.image)
+        torch.testing.assert_close(state.audio, expected.audio)
+        assert len(trace["native_timesteps"]) == len(host.timesteps)
