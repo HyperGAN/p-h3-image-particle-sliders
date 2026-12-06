@@ -204,7 +204,9 @@ def _attached(host, adapter):
     # The scheduler and gradient checkpoint replay both use this same scale owner.
     missing = object()
     previous = [
-        (module, getattr(module, "_gradient_checkpointing_func", missing)) for module in host.model.modules()
+        (module, key, vars(module).get(key, missing))
+        for module in host.model.modules()
+        for key in ("gradient_checkpointing", "_gradient_checkpointing_func")
     ]
     setattr(host.model, MARKER, adapter)
     try:
@@ -213,11 +215,11 @@ def _attached(host, adapter):
         bind_native_gradient_checkpointing(host.model, adapter)
         yield
     finally:
-        for module, old in previous:
+        for module, key, old in previous:
             if old is not missing:
-                module._gradient_checkpointing_func = old
-            elif "_gradient_checkpointing_func" in vars(module):
-                del module._gradient_checkpointing_func
+                setattr(module, key, old)
+            elif key in vars(module):
+                delattr(module, key)
         if host.adapter is adapter:
             host.adapter = None
         if getattr(host.model, MARKER, None) is adapter:
@@ -234,12 +236,18 @@ class Session:
     def step(self):
         return self.game.completed_steps
 
+    def require_open(self):
+        if self.backend.host.adapter is not self.backend.network:
+            raise RuntimeError("The paired P-H3 training owner has closed")
+
     def update(self):
+        self.require_open()
         m = self.metadata
         _admit(self.callback, "update", m["binding"]["model"], m["cohort"], m["cache"], self.step)
         return self.game.step()
 
     def save(self):
+        self.require_open()
         return save_packet(
             self.directory / f"FULL{self.step}.pt",
             dict(
@@ -251,6 +259,7 @@ class Session:
         )
 
     def export(self, path):
+        self.require_open()
         return save_packet(
             path,
             dict(
