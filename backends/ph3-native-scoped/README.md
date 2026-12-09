@@ -1,7 +1,7 @@
 # P-H3 Image scoped native runtime
 
 This separate package exposes fresh initialization, exact FULL restore and
-RAW responses for the packed image-and-audio host. It uses a pinned Particle Sliders core with ParticleGAN 0.16.2, PyTorch 2.13 or later in the 2.x line,
+RAW responses for the packed image-and-audio host. It uses a pinned Particle Sliders core with ParticleGAN 0.17.0, PyTorch 2.13 or later in the 2.x line,
 HNDL 0.10.0 and the reviewed Diffusers
 layout and scheduler. It verifies the installed source inventory and RECORD
 ownership. The [earlier fixed-bank results](../../LEARNING-RATES.md) retain
@@ -91,6 +91,6 @@ installed synthetic fixture to include the adaptive checks.
 
 ### Paired native training
 
-The current `ph3_native_scoped.open_training` and `ph3_sliders.open_training` select the paired cycle28 generator and stock ParticleGAN 0.16.2 for a fresh completed teacher cache. The APIs take the native host, cache, output directory, config, identity and owner admission shown above. Use `open_inference` with the returned paired RAW pin for replay. Use the historical 0.16.0 wheel and its original native dependencies for the earlier 128 × 4 bank FULL/RAWs.
+The current `ph3_native_scoped.open_training` and `ph3_sliders.open_training` select the paired cycle28 generator and stock ParticleGAN 0.17.0 for a fresh completed teacher cache. The APIs take the native host, cache, output directory, config, identity and owner admission shown above. Use `open_inference` with the returned paired RAW pin for replay. Use the historical 0.16.0 wheel and its original native dependencies for the earlier 128 × 4 bank FULL/RAWs.
 
 The native scheduler returns 96-channel image patch tokens and 32-channel audio tokens. The stock game receives the original coordinates and injects common noise in that space. The critic unpacks positions, extends audio with zero channels only at the shared encoder input, and gives every image and audio token one vote. The two modalities share all three spectral-normalized linear layers. The native tiny-host tests cover paired FULL continuation and RAW replay. Pretrained model effect and memory for the new bank are unmeasured.
