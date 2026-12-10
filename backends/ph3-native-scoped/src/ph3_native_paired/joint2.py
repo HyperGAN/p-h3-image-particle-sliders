@@ -24,23 +24,17 @@ from particle_sliders.joint2 import (
     SharedNetBranch,
     geometry,
     initialize_fresh,
-    pair_condition,
     shared_net,
     shared_particles,
 )
 from particle_sliders.joint2_game import Joint2Game
-from particle_sliders.backends import bind_native_gradient_checkpointing
-from particle_sliders.field_critic import seed_initialization_rng
+from particle_sliders.paired_profiles import seeded
 from particle_sliders.routed_mixer import Mixer
 from ph3_native_scoped import cache as native_cache
-from ph3_native_scoped.util import new_directory, read_packet, save_packet, tree
+from ph3_native_scoped.util import new_directory, read_packet, save_packet
 
-
-OLD_WRAPPER = {
-    "file": "__init__.py",
-    "bytes": 605,
-    "sha256": "aa8bddf474ed833d0ae0dd4130d9ee574588e589bdb1c5da3ead584236a5381c",
-}
+# Profile-independent parts are imported from the frozen cycle28 module, never copied or edited.
+from . import NativeResponse, PreparedRows, _attached, _load_cache, save_prepared_cache  # noqa: F401
 
 
 class PackedCritic(JointComparatorCritic):
@@ -99,86 +93,6 @@ class Adapter(nn.Module):
         return self.mixer.scales({"slider": strength})
 
 
-class PreparedRows:
-    def __init__(self, prepared, cache_id):
-        self.prepared, self.cache_id = prepared, cache_id
-        self.response_shape = tuple(prepared[0].target.shape)
-
-    def __len__(self):
-        return len(self.prepared)
-
-    def __getitem__(self, i):
-        return self.prepared[i]
-
-    def identity(self):
-        return self.cache_id
-
-    def conditions(self, indices):
-        rows = [self.prepared[int(i)] for i in indices]
-        return pair_condition(torch.cat([r.target for r in rows]), torch.cat([r.neutral for r in rows]))
-
-
-class NativeResponse:
-    def __init__(self, host, network, binding):
-        self.host, self.network, self.binding = host, network, binding
-
-    def metadata(self):
-        return self.binding
-
-    def response(self, row, strength=1.0):
-        if self.host.adapter is not self.network:
-            raise RuntimeError("The paired P-H3 session has closed")
-        with self.network.scaled(strength):
-            return self.host.response(self.host.velocity(row.state, row.neutral, row.position))
-
-    def generated(self, prepared):
-        return self.response(prepared.row, 1.0)
-
-
-def _load_cache(binding, host, identity):
-    """Read pre-transfer caches after verifying their original public wrapper identity."""
-    from ph3_native_scoped import ownership
-    from particle_sliders.backends import PreparedResponse
-
-    current_sources = ownership.sources()
-    if (
-        not isinstance(binding, native_cache.CacheBinding)
-        or binding.provenance.get("sources") == current_sources
-    ):
-        return native_cache.load_cache(binding, host=host, identity=identity)
-
-    # Only the public dispatcher changed. Every native teacher, model and helper
-    # source must still have its recorded hash, and the cache bytes must match.
-    previous_sources = dict(current_sources)
-    previous_sources["__init__.py"] = OLD_WRAPPER
-    packet = read_packet(binding.checkpoint)
-    provenance = packet.get("provenance", {})
-    if (
-        packet.get("schema") != native_cache.SCHEMA
-        or packet.get("completed") is not True
-        or packet.get("new_teacher_or_prepare_calls") != 0
-        or provenance != binding.provenance
-        or provenance.get("identity") != identity
-        or provenance.get("host") != native_cache.host_identity(host)
-        or provenance.get("sources") != previous_sources
-    ):
-        raise ValueError("Completed P-H3 cache source identity differs")
-    rows = [
-        PreparedResponse(
-            native_cache._restore_row(r["row"]), r["target"].to(host.device), r["neutral"].to(host.device)
-        )
-        for r in packet["rows"]
-    ]
-    native_cache._validate_prepared(rows, host)
-    native_cache._validate_origins(rows, provenance["teacher_origins"], identity)
-    return rows, dict(
-        schema=native_cache.SCHEMA,
-        bytes=binding.checkpoint.bytes,
-        sha256=binding.checkpoint.sha256,
-        provenance=deepcopy(provenance),
-    )
-
-
 def _binding(host, identity):
     native_cache.validate_identity(identity)
     return dict(
@@ -209,38 +123,6 @@ def _admit(callback, operation, identity, cohort, cache, step):
     )
     if not callable(callback) or callback(request) is not True:
         raise ValueError("The P-H3 native owner did not admit this operation")
-
-
-@contextmanager
-def _attached(host, adapter):
-    from ph3_native_scoped.ownership import MARKER
-
-    if host.adapter is not None or any(getattr(m, MARKER, None) is not None for m in host.model.modules()):
-        raise ValueError("P-H3 model is already in use by an adapter")
-    # The scheduler and gradient checkpoint replay both use this same scale owner.
-    missing = object()
-    previous = [
-        (module, key, vars(module).get(key, missing))
-        for module in host.model.modules()
-        for key in ("gradient_checkpointing", "_gradient_checkpointing_func")
-    ]
-    setattr(host.model, MARKER, adapter)
-    try:
-        adapter.mixer.add("slider", adapter)
-        host.adapter = adapter
-        bind_native_gradient_checkpointing(host.model, adapter)
-        yield
-    finally:
-        for module, key, old in previous:
-            if old is not missing:
-                setattr(module, key, old)
-            elif key in vars(module):
-                delattr(module, key)
-        if host.adapter is adapter:
-            host.adapter = None
-        if getattr(host.model, MARKER, None) is adapter:
-            delattr(host.model, MARKER)
-        adapter.mixer.close()
 
 
 class Session:
@@ -320,8 +202,7 @@ def open_training(
     _admit(owner_admission, mode, identity, cohort_id, cache_id, step)
     shapes = [getattr(prepared[0].row.state, k).shape for k in ("image", "audio")]
     devices = [host.device.index or 0] if host.device.type == "cuda" else []
-    with torch.random.fork_rng(devices=devices):
-        seed_initialization_rng(config["seed"], devices)
+    with seeded(config["seed"], devices):
         adapter = Adapter(host)
         critic = PackedCritic(shapes).to(host.device)
         initialization = (
@@ -412,34 +293,3 @@ def open_inference(host, checkpoint, *, identity, owner_admission):
     adapter.load_state_dict(state, strict=True)
     with _attached(host, adapter.eval()), torch.no_grad():
         yield PairedInference(host, adapter, binding, saved, owner_admission)
-
-
-def save_prepared_cache(path, *, host, identity, config, prepared, teacher_origins, cache_id):
-    """Bind the original native teacher fields before a new paired fit."""
-    from ph3_native_scoped import ownership
-    from ph3_native_scoped._config import configuration
-
-    native_cache.validate_identity(identity)
-    native_cache._validate_prepared(prepared, host)
-    native_cache._validate_origins(prepared, teacher_origins, identity)
-    if config != configuration(**config) or not cache_id:
-        raise ValueError("Expected a complete native cache identity")
-    provenance = dict(
-        cache_id=cache_id,
-        identity=deepcopy(identity),
-        host=native_cache.host_identity(host),
-        sources=ownership.sources(),
-        teacher_origins=deepcopy(teacher_origins),
-    )
-    rows = [
-        dict(row=native_cache._dump_row(r.row), target=tree(r.target, "cpu"), neutral=tree(r.neutral, "cpu"))
-        for r in prepared
-    ]
-    packet = dict(
-        schema=native_cache.SCHEMA,
-        completed=True,
-        provenance=provenance,
-        rows=rows,
-        new_teacher_or_prepare_calls=0,
-    )
-    return native_cache.CacheBinding(save_packet(path, packet), deepcopy(provenance))
