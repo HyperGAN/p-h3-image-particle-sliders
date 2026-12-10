@@ -37,7 +37,9 @@ def rollout(
 ):
     """Return coupled image/audio latents and the actual native strengths used."""
     from ph3_native_paired import PairedInference
-    if not isinstance(inference, (Inference, PairedInference)):
+    from ph3_native_paired.joint2 import PairedInference as Joint2Inference
+    PairedInference = (PairedInference, Joint2Inference)
+    if not isinstance(inference, (Inference, *PairedInference)):
         raise TypeError("an opened P-H3 Image RAW inference owner is required")
     inference.require_open()
     host = inference.host

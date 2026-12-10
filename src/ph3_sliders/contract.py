@@ -5,7 +5,7 @@ import math
 
 MODEL_ID = "PrunaAI/P-H3-Image"
 MODEL_REVISION = "7f98acef503cf2bcfba821a78cb1cf1a9928b2df"
-CORE_REVISION = "123a1c9f7d37f85d3098b4735a225f8c3a0e6a26"
+CORE_REVISION = "81cd83fc80f8518b1f8a2ea3ee9d93ac8005af28"
 REFUSAL = (
     "Generic P-H3 image lifecycle operations are disabled here. Use the explicit "
     "ph3-image-fixed-bank32 profile with the ph3-root-owned runner for the "

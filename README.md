@@ -35,7 +35,7 @@ public rendering or establish control quality. See [learning-rate guidance](LEAR
 [historical portable options](https://github.com/HyperGAN/p-h3-image-particle-sliders/blob/cb6e01ec9357661c7de85ce879908e9a7335b164/docs/finished-output-rate.json) and
 [all32 pairs/40 first image intensities](docs/finished-output-decision.json).
 
-Fresh scoped P-H3 training uses `anima-2b-v2` with ParticleGAN 0.17.0. The archived 0.16.0 scoped runtime remains available at commit `b2f6981`.
+Fresh scoped P-H3 training through `ph3_sliders.open_training` uses `particle-joint2-r16-v1`, the current leaderboard winner, with Particle Sliders core 0.17.0 and ParticleGAN 0.17.0. Archived `anima-2b-v2` (cycle28) paired RAWs and FULLs still load and resume. The archived 0.16.0 scoped runtime remains available at commit `b2f6981`.
 The [scoped native package](backends/ph3-native-scoped/README.md) supports
 fresh RAW-only use with the packed image and audio response
 and the stock Unified v17 formulation. The archived
