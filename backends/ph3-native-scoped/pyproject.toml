@@ -9,7 +9,7 @@ description = "Opt-in cached fresh/FULL/RAW execution for the p-h3-image with th
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "torch>=2.13,<3",
-    "particle-sliders-core @ git+https://github.com/HyperGAN/particle-sliders.git@0f72a7fdb1364dacead7807a03224cee807d760d#subdirectory=packages/particle-sliders-core",
+    "particle-sliders-core @ git+https://github.com/HyperGAN/particle-sliders.git@d19d573645001a4bdffebe933d79911319965d21#subdirectory=packages/particle-sliders-core",
     "particlegan==0.17.0",
     "hndl==0.10.0",
     "diffusers @ git+https://github.com/huggingface/diffusers.git@35087a644038eb531f48581708d4763044cb4852",
