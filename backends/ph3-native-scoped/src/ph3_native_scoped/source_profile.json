@@ -4,7 +4,7 @@
       "__init__.py": {
         "file": "__init__.py",
         "bytes": 263,
-        "sha256": "85aa9b8f86ff240a81803efef18cf45a120dd2135b9c2b2b93195fe347149d19"
+        "sha256": "fab04768b6a295531bee1a9281930dfad8b76b429ce32a2f946491e2e7872bf1"
       },
       "bridge.py": {
         "file": "bridge.py",
@@ -257,7 +257,7 @@
       "particle_sliders/execution/reporting.py": {
         "file": "reporting.py",
         "bytes": 21061,
-        "sha256": "c7766d075ab547ed897603189ffd77f6faf751245aeb33b9dfb030d62ba22908"
+        "sha256": "fc18376c2612df8cafb0f0e6092103d1004051bc4d42c954e10d03613170c377"
       },
       "particle_sliders/execution/request.py": {
         "file": "request.py",
@@ -484,8 +484,8 @@
       "url": "https://github.com/HyperGAN/particle-sliders.git",
       "vcs_info": {
         "vcs": "git",
-        "commit_id": "e61aea24da8bbc427b04c779f0d628afd45303ed",
-        "requested_revision": "e61aea24da8bbc427b04c779f0d628afd45303ed"
+        "commit_id": "9700a8efb031fb0f52380578ab9a4ec8e9c1393a",
+        "requested_revision": "9700a8efb031fb0f52380578ab9a4ec8e9c1393a"
       },
       "subdirectory": "packages/particle-sliders-core"
     }
