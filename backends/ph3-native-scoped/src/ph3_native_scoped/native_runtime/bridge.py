@@ -89,7 +89,7 @@ def build_game(host,rows,*,lr,d_lr_mult,prior_lr_mult,seed=7,total_steps=128,ide
  Callers construct host/adapter/init in an owned scoped RNG context. No model
  weights, previous teachers, optimizer packets or private trainer are loaded.
  """
- if total_steps!=128 or PG_VERSION!='0.16.0'or PG_SOURCE_PROFILE!='release-0.16.0':raise ValueError('fresh released ParticleGAN common128 cohort required')
+ if total_steps!=128 or PG_VERSION!='0.18.0'or PG_SOURCE_PROFILE!='release-0.18.0':raise ValueError('fresh released ParticleGAN common128 cohort required')
  backend=NativeResponse(host,host.adapter,identity=identity);prepared=[backend.prepare(row)for row in rows]
  if len(prepared)<2:raise ValueError('batch2 requires at leasttwo declared rows')
  condition=conditions(prepared,len(host.timesteps),host.device);width=prepared[0].target.shape[1]

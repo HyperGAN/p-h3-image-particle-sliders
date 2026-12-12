@@ -4,12 +4,12 @@
       "__init__.py": {
         "file": "__init__.py",
         "bytes": 263,
-        "sha256": "7c7bb26cc407cc06a6345e82c1e5dae9205cf15d435dc7ed8c3c0fdf44eb2ebe"
+        "sha256": "85aa9b8f86ff240a81803efef18cf45a120dd2135b9c2b2b93195fe347149d19"
       },
       "bridge.py": {
         "file": "bridge.py",
         "bytes": 7119,
-        "sha256": "971bcbfd322416d9b6d1d85f5f3a9a5be33b083915bb0ddbcd0a2919bac80de3"
+        "sha256": "7fb8b49b7316b261618af117c68e380c324c2aacb5242112fbe5584902927e58"
       },
       "metric.py": {
         "file": "metric.py",
@@ -67,7 +67,7 @@
   },
   "core": {
     "distribution": "particle-sliders-core",
-    "version": "0.16.0",
+    "version": "0.18.0",
     "scope": "complete-package-inventory",
     "roots": [
       "particle_sliders",
@@ -86,8 +86,13 @@
       },
       "particle_sliders/__init__.py": {
         "file": "__init__.py",
-        "bytes": 2675,
-        "sha256": "32fecbeed19efcb252673330f4e55df9df71c53c0b39756814e9933af0d5689d"
+        "bytes": 3377,
+        "sha256": "df399e1fb8e1e944e7abb7f2026fce5a49cf1a7c67a3c9ceaf5f69c91a0dc73b"
+      },
+      "particle_sliders/_release.py": {
+        "file": "_release.py",
+        "bytes": 780,
+        "sha256": "db6f43d6417c734500ea4e91ea5e36d1abd3bc9f1767c02474542f214c68595d"
       },
       "particle_sliders/_restore_training.py": {
         "file": "_restore_training.py",
@@ -119,6 +124,11 @@
         "bytes": 13203,
         "sha256": "052d9e41743fd6c4e9d5ac067aa6c6954b032d84d5512f285d6b47c26132788d"
       },
+      "particle_sliders/alpha_breaking.py": {
+        "file": "alpha_breaking.py",
+        "bytes": 13216,
+        "sha256": "ac6350dff418db2d9374c92e16d3d7967a79ba9db14db7e1d9031f340834290c"
+      },
       "particle_sliders/alpha_search.py": {
         "file": "alpha_search.py",
         "bytes": 7713,
@@ -134,6 +144,26 @@
         "bytes": 14751,
         "sha256": "9983c7d35a0f94790416efd088717c8aafa1e156f38734321f6a152d5810c41c"
       },
+      "particle_sliders/anima_v2.py": {
+        "file": "anima_v2.py",
+        "bytes": 9462,
+        "sha256": "f191d94f357b6487f086268df3b79d144e1edcfa90a924627f972a3e8c71f825"
+      },
+      "particle_sliders/anima_v2_attachment.py": {
+        "file": "anima_v2_attachment.py",
+        "bytes": 8978,
+        "sha256": "251ac482e737c74a7440a044d93df4e9b1a045e8d203a14e5927eb60d12b44b9"
+      },
+      "particle_sliders/anima_v2_audio.py": {
+        "file": "anima_v2_audio.py",
+        "bytes": 12103,
+        "sha256": "b838ba535f5ecbf284518198514d7dd2bcf1f324c17bbbc946a71030d8772828"
+      },
+      "particle_sliders/anima_v2_game.py": {
+        "file": "anima_v2_game.py",
+        "bytes": 3304,
+        "sha256": "a03dac1b293a1a5d79ddc90af73eae90de61d8a952838f243c84ea6c694f527e"
+      },
       "particle_sliders/audio.py": {
         "file": "audio.py",
         "bytes": 8911,
@@ -146,13 +176,18 @@
       },
       "particle_sliders/bispf_game.py": {
         "file": "bispf_game.py",
-        "bytes": 13175,
-        "sha256": "0bd13cf0728b42023babbc5df160d8951659bb81784e081fd94d05ed876d622d"
+        "bytes": 13190,
+        "sha256": "1c2f32e04b8fa7e7184c6c7a8b46ab9f6d7e27a895593e2fe0b6b5f7b45e9898"
       },
       "particle_sliders/bispf_provenance.json": {
         "file": "bispf_provenance.json",
         "bytes": 897,
         "sha256": "00b294a9e1a36539c2b6f6e58921b955b973c54c8b75c92fd69b88b31c73333c"
+      },
+      "particle_sliders/calibration.py": {
+        "file": "calibration.py",
+        "bytes": 13275,
+        "sha256": "ba99f3e40ee190d6815aec74250309f0d3794cd815945f6dec87d6f5ff4b1f8b"
       },
       "particle_sliders/candidate_failure.py": {
         "file": "candidate_failure.py",
@@ -171,13 +206,13 @@
       },
       "particle_sliders/engine.py": {
         "file": "engine.py",
-        "bytes": 51577,
-        "sha256": "8e855869fe2f0f3bfd19fe0ccfd2c449a256be84713b7128dfece0ddb155960f"
+        "bytes": 51138,
+        "sha256": "35f04aba98aca9bfa2a4fdf2f66b40f778d4b2223cb55b1db6681b58a9320458"
       },
       "particle_sliders/engine_release.json": {
         "file": "engine_release.json",
-        "bytes": 22133,
-        "sha256": "62d036327579de81fc681392cf1be1f874eb9c4c5f7d27eb663fc6e1f405b2b3"
+        "bytes": 25382,
+        "sha256": "69ac5da5c4ba0630c1e2187b21ff3faa4f2ab6dabbd6657a578ff3801424eec4"
       },
       "particle_sliders/execution/__init__.py": {
         "file": "__init__.py",
@@ -231,8 +266,8 @@
       },
       "particle_sliders/execution/session_worker.py": {
         "file": "session_worker.py",
-        "bytes": 6856,
-        "sha256": "2b2d945cba45cafd865df62576ff386d70ac6d73233439a960be88dd2059ecf3"
+        "bytes": 7031,
+        "sha256": "70d9c7767f75227cf4e475af81fa2884be6afcff510254e96a95dd093b5cdc7f"
       },
       "particle_sliders/field_critic.py": {
         "file": "field_critic.py",
@@ -241,18 +276,18 @@
       },
       "particle_sliders/formulation.py": {
         "file": "formulation.py",
-        "bytes": 16458,
-        "sha256": "46b8ba788bf5994f97277198ca380be6ae771b1ceb09e0ed62249806b2fdfcbc"
+        "bytes": 29600,
+        "sha256": "46b9fecc2d8a13f24f435506f42547c902b76dd9e9c28e43434b6ab0a1ddfac7"
       },
       "particle_sliders/formulation_game.py": {
         "file": "formulation_game.py",
         "bytes": 7910,
-        "sha256": "26b6f03bde3ebe49e8f40c828b30966717b219a134f67d7cfa07b24d8ba6d37f"
+        "sha256": "15e9570012a5f903c66be52513d0da6a3488a7597d0678dd4550c37cc358eb03"
       },
       "particle_sliders/grad_regularizers.py": {
         "file": "grad_regularizers.py",
-        "bytes": 3059,
-        "sha256": "ba200a64db1e16fbb196bba46575ba4c0229eed9fa421a21334b393873314033"
+        "bytes": 2968,
+        "sha256": "6ea94905b11b13041a681f1db352392d3274bb8c07e839b4868142c70a059311"
       },
       "particle_sliders/hndl_critic.py": {
         "file": "hndl_critic.py",
@@ -266,8 +301,28 @@
       },
       "particle_sliders/initialization.py": {
         "file": "initialization.py",
-        "bytes": 16157,
-        "sha256": "726201a3078433454c235641eb5171ab5294886e1cff9e8f5e462b4db818b43c"
+        "bytes": 16001,
+        "sha256": "9d6e47ec05787c2a23f287698257a7e713c8484b3534b371e8837a21bd87dfd7"
+      },
+      "particle_sliders/joint2.py": {
+        "file": "joint2.py",
+        "bytes": 12845,
+        "sha256": "dec278a1a330ec123e9f3695cc9a517d681cfb030f0b2acb4738cc7f0ece7dd7"
+      },
+      "particle_sliders/joint2_attachment.py": {
+        "file": "joint2_attachment.py",
+        "bytes": 8149,
+        "sha256": "91829731ed606ed7f25c80c9ef216cc57a81b5a29d80a2cd46704e0e3adff409"
+      },
+      "particle_sliders/joint2_audio.py": {
+        "file": "joint2_audio.py",
+        "bytes": 12406,
+        "sha256": "7c7ad8890ee9a34bdab5ea78e280369a819b66d9e124a38ffa1780e419397f65"
+      },
+      "particle_sliders/joint2_game.py": {
+        "file": "joint2_game.py",
+        "bytes": 6253,
+        "sha256": "e92e6eb382c6b0a83b1703513e900781f0bb0cdc5be1d36e3a7831b4b20e4b19"
       },
       "particle_sliders/legacy_compat.py": {
         "file": "legacy_compat.py",
@@ -281,8 +336,8 @@
       },
       "particle_sliders/lifecycle.py": {
         "file": "lifecycle.py",
-        "bytes": 31145,
-        "sha256": "e2b08a36b30eac08505d19b0d22e9aefd226b91893b3ddaf950d94cc8f6c1546"
+        "bytes": 30986,
+        "sha256": "c1b77a96733e57b40ab9be085bcd043520193b848034075361a95339f5d00fbd"
       },
       "particle_sliders/locked_provenance.json": {
         "file": "locked_provenance.json",
@@ -291,8 +346,8 @@
       },
       "particle_sliders/native_lora.py": {
         "file": "native_lora.py",
-        "bytes": 16883,
-        "sha256": "8293ef9c3728e7a03b8de7c791f21d206fc1b36c5cf2932268306a627a84ca5c"
+        "bytes": 16984,
+        "sha256": "f075f297b17e92ef6dd067dc670d54ef48e01d7a4d8dd0557bbd6c14ecac92a4"
       },
       "particle_sliders/native_lora_compat.py": {
         "file": "native_lora_compat.py",
@@ -303,6 +358,11 @@
         "file": "optimizer_policy.py",
         "bytes": 2729,
         "sha256": "412eb6754b4c5587dac7ce58ef63b7fd1f5ffba476cb9ca860422b9cae9ba612"
+      },
+      "particle_sliders/paired_profiles.py": {
+        "file": "paired_profiles.py",
+        "bytes": 5361,
+        "sha256": "8ff411ff9617db4a935e5ed749f360d5109f46a29f7f36468d295a8086ba2333"
       },
       "particle_sliders/parameter_search/__init__.py": {
         "file": "__init__.py",
@@ -371,13 +431,13 @@
       },
       "particle_sliders/reference.py": {
         "file": "reference.py",
-        "bytes": 11692,
-        "sha256": "2c5809edd3818fab9efdd0c5234ea6b5027de5fc0130155e537950471018a371"
+        "bytes": 27464,
+        "sha256": "0c97a61475520cfe7ef52fd7380939b1f875e9e54cdaf774da1d2f914ff9e8e0"
       },
       "particle_sliders/response.py": {
         "file": "response.py",
-        "bytes": 7884,
-        "sha256": "30f1b68f70828ca28c96948d01044cd983fe54688d6fc7309f37f6e1be1b1352"
+        "bytes": 7669,
+        "sha256": "f11252c42d497fda2b03acf38ec949192af2b93f5852f0adb5f015f54a0be03b"
       },
       "particle_sliders/restoration.py": {
         "file": "restoration.py",
@@ -386,8 +446,8 @@
       },
       "particle_sliders/routed_mixer.py": {
         "file": "routed_mixer.py",
-        "bytes": 3206,
-        "sha256": "67b9f1df242835e36dd1a06b9e183ae2e9d400b1eac98c91256809ea6f3bb697"
+        "bytes": 3454,
+        "sha256": "b1aebdeb6635a8f0ed90b3eeb4637fbe1bb0c606f567462ada89bca47d2acb95"
       },
       "particle_sliders/routed_projection.py": {
         "file": "routed_projection.py",
@@ -424,15 +484,15 @@
       "url": "https://github.com/HyperGAN/particle-sliders.git",
       "vcs_info": {
         "vcs": "git",
-        "commit_id": "317e0c1c1a234db5d440ab3fad97f50b62e0a04b",
-        "requested_revision": "317e0c1c1a234db5d440ab3fad97f50b62e0a04b"
+        "commit_id": "e61aea24da8bbc427b04c779f0d628afd45303ed",
+        "requested_revision": "e61aea24da8bbc427b04c779f0d628afd45303ed"
       },
       "subdirectory": "packages/particle-sliders-core"
     }
   },
   "PG": {
     "distribution": "particlegan",
-    "version": "0.16.0",
+    "version": "0.18.0",
     "scope": "complete-package-inventory",
     "roots": [
       "particlegan"
@@ -440,8 +500,8 @@
     "files": {
       "particlegan/__init__.py": {
         "file": "__init__.py",
-        "bytes": 11328,
-        "sha256": "3517c436d22f3ec05f0f5a6d5f200cd8a427e4a82e96ac7f10f05c4f784aeb89"
+        "bytes": 13150,
+        "sha256": "786b088b92bd2b100bf1a07a13ef8092ea6ccc5b8278d8aca77f36352ca56a5d"
       },
       "particlegan/_axiom/__init__.py": {
         "file": "__init__.py",
@@ -605,8 +665,8 @@
       },
       "particlegan/_cond_fiber/loss.py": {
         "file": "loss.py",
-        "bytes": 20366,
-        "sha256": "b39f5886cce1195619188e93aaf527a7d1d687053f2ee88f538cf9dd62ae37a9"
+        "bytes": 21372,
+        "sha256": "c04fe5f3d1abb0060f1817229d7e51c62394f8b4d63941918d6d4be7cf21da8d"
       },
       "particlegan/_cond_fiber/penalty.py": {
         "file": "penalty.py",
@@ -920,8 +980,8 @@
       },
       "particlegan/_unified/loss.py": {
         "file": "loss.py",
-        "bytes": 23606,
-        "sha256": "9487eba0e41d21f2d97ddab00e0ca8089d5d4d1f1f7fe880776b0d02043627bc"
+        "bytes": 23681,
+        "sha256": "2829d07e3896edb50223edfb7c8cc5e13e910580f577c610725e597ec3adf12f"
       },
       "particlegan/_unified/penalty.py": {
         "file": "penalty.py",
@@ -950,8 +1010,8 @@
       },
       "particlegan/_unified_v11/loss.py": {
         "file": "loss.py",
-        "bytes": 44321,
-        "sha256": "e7dc690f721b8284fe89fd0708873c45f21c067d36198ad039b264b7454cff4e"
+        "bytes": 45323,
+        "sha256": "4a6fbb93f4fed81b9fac49bce98b10133c10940ea55d503f749f7df8934ed008"
       },
       "particlegan/_unified_v11/optimizer.py": {
         "file": "optimizer.py",
@@ -1010,8 +1070,8 @@
       },
       "particlegan/_unified_v15/loss.py": {
         "file": "loss.py",
-        "bytes": 167232,
-        "sha256": "e6a626ccaaef89a86ef01404ab8d6d0640ccca8fef0b2f3ed1ea79055417fa03"
+        "bytes": 168234,
+        "sha256": "ad4664db115bacc52ee727faa0bb793ad64a5827c1846c61c7513bab1a16ad23"
       },
       "particlegan/_unified_v15/optimizer.py": {
         "file": "optimizer.py",
@@ -1040,8 +1100,8 @@
       },
       "particlegan/_unified_v16/bank.py": {
         "file": "bank.py",
-        "bytes": 34864,
-        "sha256": "d723be3321dff6d89e8bf82d686911d57b3c43ec7d661fb7e32d97aef4f26c88"
+        "bytes": 34989,
+        "sha256": "0ef0fedd7e344cc6fdbf08e1c10b516816a263c3ba8431f04e485bac734e8810"
       },
       "particlegan/_unified_v16/charts.py": {
         "file": "charts.py",
@@ -1060,8 +1120,8 @@
       },
       "particlegan/_unified_v16/loss.py": {
         "file": "loss.py",
-        "bytes": 175967,
-        "sha256": "6b4d7a59ef4466ef16f5c284f6a20bfcba1919b9fe7736ff9c107b2721a870a9"
+        "bytes": 177206,
+        "sha256": "c4702a58175643f9eab87bbbb1f8cde259f57d9714de4f3804b2f9fadb641be0"
       },
       "particlegan/_unified_v16/obs_metric.py": {
         "file": "obs_metric.py",
@@ -1085,8 +1145,8 @@
       },
       "particlegan/_unified_v17/__init__.py": {
         "file": "__init__.py",
-        "bytes": 3290,
-        "sha256": "f473f1978161358faaddc54380bfbbf68eeb552a34ab11e12c94c2ef386116e9"
+        "bytes": 3354,
+        "sha256": "83e605e87611d5f0d744147c2766de6e967ed2b77079e17b2f18eb0a3d203f5f"
       },
       "particlegan/_unified_v17/atomic.py": {
         "file": "atomic.py",
@@ -1095,8 +1155,8 @@
       },
       "particlegan/_unified_v17/bank.py": {
         "file": "bank.py",
-        "bytes": 34864,
-        "sha256": "f7b110584fb144be2de3b1c1bc23a62658201f59141cab40217beceb9a085a53"
+        "bytes": 34989,
+        "sha256": "23d9d314121dee52f4be5882ec03eba048147d7de433756ddad27eeb2ffbc798"
       },
       "particlegan/_unified_v17/charts.py": {
         "file": "charts.py",
@@ -1105,18 +1165,18 @@
       },
       "particlegan/_unified_v17/critic.py": {
         "file": "critic.py",
-        "bytes": 40434,
-        "sha256": "a787091e1603c2996320327c208107f90eea9b4d4502ebee801af3ee2444120d"
+        "bytes": 45043,
+        "sha256": "a48e8e2c244e819ea8f06a82cdbbf54d8dfc1d708d9b79896ce9f08ff6920a11"
       },
       "particlegan/_unified_v17/fibers.py": {
         "file": "fibers.py",
-        "bytes": 47684,
-        "sha256": "1597b60f7df39e2cd1d8f9bf6928a9f06776d341aa9a1e5446ba2111e3461fb1"
+        "bytes": 47742,
+        "sha256": "556f8b43e5ec34cd06acf0def76258e257b37c7e03ea568beddc4f59c143dba2"
       },
       "particlegan/_unified_v17/loss.py": {
         "file": "loss.py",
-        "bytes": 175967,
-        "sha256": "3db08f0f03d0ebbac740ecdd566a27cbf198b0810194e3062b106cab2da3b1bf"
+        "bytes": 181417,
+        "sha256": "0513cbd95fd91259c228b2a45f5a7da8c25bde8090006e32d03aa0a9310956ff"
       },
       "particlegan/_unified_v17/obs_metric.py": {
         "file": "obs_metric.py",
@@ -1125,18 +1185,183 @@
       },
       "particlegan/_unified_v17/optimizer.py": {
         "file": "optimizer.py",
-        "bytes": 134520,
-        "sha256": "e5452ee38f7c23b5f8bde7e9091168c6650d26439c6bcb1d706fb9109398c4db"
+        "bytes": 145645,
+        "sha256": "0107c11c321ea4d0bd0a17a3cedd9121572625990041466f030a80c7a9b175df"
       },
       "particlegan/_unified_v17/penalty.py": {
         "file": "penalty.py",
-        "bytes": 92347,
-        "sha256": "050044348cfd467930ab9d58555b631715d5d2dbc1ad51c41eb97204213147ef"
+        "bytes": 155871,
+        "sha256": "02300f1a33b5c398c82cad61a57e27b8178772b68e69bcd0ba1b579a044bfcdc"
       },
       "particlegan/_unified_v17/prior.py": {
         "file": "prior.py",
         "bytes": 151457,
         "sha256": "d96e93c9b12450089b8dfb74da1646a2a8951dfd8ed8463c43ad86027017966b"
+      },
+      "particlegan/_unified_v18/__init__.py": {
+        "file": "__init__.py",
+        "bytes": 3354,
+        "sha256": "d5ad12141d997cacec971e02fcdf2e4f97bd4c12e1a6d4ecd45b8371f761b3bd"
+      },
+      "particlegan/_unified_v18/atomic.py": {
+        "file": "atomic.py",
+        "bytes": 21813,
+        "sha256": "f748cd0065223ae27e1c32f3186510cc6e4a64a4fb0c95fa4ede9b0510dab772"
+      },
+      "particlegan/_unified_v18/bank.py": {
+        "file": "bank.py",
+        "bytes": 34989,
+        "sha256": "e1c0ed9fc10852b12d0d4e86d88f3f19611a730ac02d31177b2d46bb5667a4db"
+      },
+      "particlegan/_unified_v18/charts.py": {
+        "file": "charts.py",
+        "bytes": 34300,
+        "sha256": "a77e3681cf39fea0881b3aa68951cd68aebc10c4a5950f804b768cc974467044"
+      },
+      "particlegan/_unified_v18/critic.py": {
+        "file": "critic.py",
+        "bytes": 63776,
+        "sha256": "0cf8001b6f9b15bbdd58a765d62a8c99caa9c3ac7b19f1d8419f20a1de72769c"
+      },
+      "particlegan/_unified_v18/fibers.py": {
+        "file": "fibers.py",
+        "bytes": 47742,
+        "sha256": "f636c1e852554676fca24dc1eb9867dfbf9763473f94d4f0d73b40965a1efda9"
+      },
+      "particlegan/_unified_v18/loss.py": {
+        "file": "loss.py",
+        "bytes": 181417,
+        "sha256": "5ffa2ec66cba0876d01c31e683f308b2004742e8208debbb52f5dbb75787811d"
+      },
+      "particlegan/_unified_v18/obs_metric.py": {
+        "file": "obs_metric.py",
+        "bytes": 61200,
+        "sha256": "ab54c82800f8e9651cb46e374e9f695e5852e7b9cd50564ac5618280a9e9d258"
+      },
+      "particlegan/_unified_v18/optimizer.py": {
+        "file": "optimizer.py",
+        "bytes": 175991,
+        "sha256": "5767f9d9a2e92f93a3fd5efab613e4db8289df53a9a1799d257168cfee528c2d"
+      },
+      "particlegan/_unified_v18/penalty.py": {
+        "file": "penalty.py",
+        "bytes": 160983,
+        "sha256": "4a544dd17438d48efc9e13900d3cfc4b4b60b424f93c09077d0a6d8677dfdc72"
+      },
+      "particlegan/_unified_v18/prior.py": {
+        "file": "prior.py",
+        "bytes": 151457,
+        "sha256": "b65c8e09a69cdab8bc364572c18df488bb8bf8a15f6db69b0aaf46d13c82ab64"
+      },
+      "particlegan/_unified_v19/__init__.py": {
+        "file": "__init__.py",
+        "bytes": 3354,
+        "sha256": "16ea90017ffe82d4408090bb50c602c73fbe2f010122a85b60940fb02cd8afaa"
+      },
+      "particlegan/_unified_v19/atomic.py": {
+        "file": "atomic.py",
+        "bytes": 22358,
+        "sha256": "400aca6f77d6519d57da5e609c4fd607809b43440499561531264197087b5287"
+      },
+      "particlegan/_unified_v19/bank.py": {
+        "file": "bank.py",
+        "bytes": 34989,
+        "sha256": "6f2d07427e3da0395a49017ea4cae21141ce5565e324682caf8c79ac39211653"
+      },
+      "particlegan/_unified_v19/charts.py": {
+        "file": "charts.py",
+        "bytes": 35651,
+        "sha256": "b8673f2a23ce3c6a18193c5e269e4e49a3f5704deea99ee44e896b94dd9ffd5d"
+      },
+      "particlegan/_unified_v19/critic.py": {
+        "file": "critic.py",
+        "bytes": 69353,
+        "sha256": "5b1448b79b66bda9fce2b7dd22b6f909766f9ef94f7a87550b592a3093240b35"
+      },
+      "particlegan/_unified_v19/fibers.py": {
+        "file": "fibers.py",
+        "bytes": 47742,
+        "sha256": "db02f629628ac5183ad5d0b7d4b9d6967c2aee54c185372ab3a3e0c2cc4c7e01"
+      },
+      "particlegan/_unified_v19/loss.py": {
+        "file": "loss.py",
+        "bytes": 187498,
+        "sha256": "1321c8983537a8d905f3e4f0e3ec0542e65024dfd7e8638a926883e4eac91ac1"
+      },
+      "particlegan/_unified_v19/obs_metric.py": {
+        "file": "obs_metric.py",
+        "bytes": 71258,
+        "sha256": "e49419e22dd8c5fc36239587e284188b761e9ee3dccc43c39ef26c2f192b27f4"
+      },
+      "particlegan/_unified_v19/optimizer.py": {
+        "file": "optimizer.py",
+        "bytes": 191258,
+        "sha256": "58e64faf04c73905f8e2b6c168e6dadf91c5731cd09d83156c7e2121ea07fcad"
+      },
+      "particlegan/_unified_v19/penalty.py": {
+        "file": "penalty.py",
+        "bytes": 165852,
+        "sha256": "3bb010c1b5560326050aca11358ce692cd2d73b592d47acf7dff931be9ceb28e"
+      },
+      "particlegan/_unified_v19/prior.py": {
+        "file": "prior.py",
+        "bytes": 152292,
+        "sha256": "708c7921c355c1b6bfc3e959ebef025bf152a47b30d4b3f7e3f2718e3a947a9e"
+      },
+      "particlegan/_unified_v20/__init__.py": {
+        "file": "__init__.py",
+        "bytes": 3354,
+        "sha256": "b5df23549dfc0b778156ded380f3e1ed7fad266f33d970d5bb2f42d4659f6861"
+      },
+      "particlegan/_unified_v20/atomic.py": {
+        "file": "atomic.py",
+        "bytes": 24207,
+        "sha256": "b88c1124b2aaae67f09cdf9a0c0ae732c9cd00fd8f600154ff662eef8674c5c5"
+      },
+      "particlegan/_unified_v20/bank.py": {
+        "file": "bank.py",
+        "bytes": 34989,
+        "sha256": "04140539ba342890702e6e58ab3be4b8f112cc511b9cd43920837de769f70721"
+      },
+      "particlegan/_unified_v20/charts.py": {
+        "file": "charts.py",
+        "bytes": 39370,
+        "sha256": "a82ba157e7dece3f0fc856cc22090aa66e926af9b4485a230915d1caa5ccbbeb"
+      },
+      "particlegan/_unified_v20/critic.py": {
+        "file": "critic.py",
+        "bytes": 84050,
+        "sha256": "3920d35dd733271d241d99831040fd86b9b1eeee0a7c9d11514115689399c6d3"
+      },
+      "particlegan/_unified_v20/fibers.py": {
+        "file": "fibers.py",
+        "bytes": 47742,
+        "sha256": "7ee01541a0408f8482dacab1bc41e782afd493964e0fd892e3b0baff8177e5ad"
+      },
+      "particlegan/_unified_v20/loss.py": {
+        "file": "loss.py",
+        "bytes": 221642,
+        "sha256": "ca7581e0d03370b1c327947ee63f2255b20f485d231afe910250009f92d8e38a"
+      },
+      "particlegan/_unified_v20/obs_metric.py": {
+        "file": "obs_metric.py",
+        "bytes": 81455,
+        "sha256": "514e706756f837d38256c79256e78424183a11e18cb61d1b214f57235231dc65"
+      },
+      "particlegan/_unified_v20/optimizer.py": {
+        "file": "optimizer.py",
+        "bytes": 349233,
+        "sha256": "0a3e7d00613340c49a8471b895bf5ad15f2273bc6491f7112fbde59878435f9a"
+      },
+      "particlegan/_unified_v20/penalty.py": {
+        "file": "penalty.py",
+        "bytes": 260701,
+        "sha256": "8c6a67d4a640f0254d83c60106933ca111005c1eddb199d12eabe61d622bd5ea"
+      },
+      "particlegan/_unified_v20/prior.py": {
+        "file": "prior.py",
+        "bytes": 181925,
+        "sha256": "85d71ed157258c85f2b50d18ba03b44b09018f03974d0e4a9af5b99eda0b2272"
       },
       "particlegan/_unified_v4/__init__.py": {
         "file": "__init__.py",
@@ -1330,8 +1555,8 @@
       },
       "particlegan/gan_loss.py": {
         "file": "gan_loss.py",
-        "bytes": 3782,
-        "sha256": "f73cc593aef5d7507dc1a468ee261cc186c8dbfbee3a0aad769b6e252c2c143f"
+        "bytes": 8011,
+        "sha256": "f04c25f8613186e42e085ae7af527b890a2e6b4383d0dd704dda3b210afaaed6"
       },
       "particlegan/grad_regularizers.py": {
         "file": "grad_regularizers.py",
@@ -1445,8 +1670,8 @@
       },
       "particlegan/optim/dualnorm.py": {
         "file": "dualnorm.py",
-        "bytes": 95182,
-        "sha256": "7900c8c7b39cc3a021605363ab027e397bc6825f599625edb239e6743aac83c8"
+        "bytes": 99446,
+        "sha256": "ea7c1dd8a7b1dc5002feae6016fd294ae33d13769ce61bc53dacca07860afb9d"
       },
       "particlegan/optim/gram_polar.py": {
         "file": "gram_polar.py",
@@ -1500,13 +1725,13 @@
       },
       "particlegan/recipe_schedules.py": {
         "file": "recipe_schedules.py",
-        "bytes": 13444,
-        "sha256": "a1fa5c50cf3ccb9b870b4787784101fce4b311c8d0254e4cbee769cb7eed93c4"
+        "bytes": 15127,
+        "sha256": "8ab9d074f42054d27b5c538da61823b404a4375f79f3f6b5dfbb3e650f97c9a1"
       },
       "particlegan/recipes.py": {
         "file": "recipes.py",
-        "bytes": 223383,
-        "sha256": "7ce4c98d2fa231387eedf50fcd126fe8cf3726b16922e4828d33d5baf2d82c5f"
+        "bytes": 248340,
+        "sha256": "d2a75e66b4fd052ed0a313867c870971c688a85b1e4fd86472aed193fbd22ead"
       },
       "particlegan/rhbi.py": {
         "file": "rhbi.py",
@@ -1560,8 +1785,8 @@
       },
       "particlegan/training.py": {
         "file": "training.py",
-        "bytes": 100431,
-        "sha256": "6c2eb622e0b260faec6aad299b90d823a9cd3dba6afc65df450686d871dc3347"
+        "bytes": 105023,
+        "sha256": "dfeb6be569a04035fef57694753ccac6de591054f60aacd3b784753415140b04"
       },
       "particlegan/unified.py": {
         "file": "unified.py",

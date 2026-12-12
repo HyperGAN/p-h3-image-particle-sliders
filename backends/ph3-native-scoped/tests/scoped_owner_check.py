@@ -211,7 +211,7 @@ def test_new_ONE_original_update_typed_whole_FULL_optimizer_RNG_and_RAW_skip_ini
     forbid_teachers(monkeypatch)
     first = open_fresh(host, cache, tmp_path / "first", cohort="resume")
     try:
-        assert first.game.recipe.critic_formulation == "unified_v17"
+        assert first.game.recipe.critic_formulation == "unified_v20"
         assert first.game.recipe.ema_decay == 0.0
         first.update()  # The only optimizer update in this software fixture.
         full, raw = first.save(), first.export(tmp_path / "RAW1.pt")

@@ -133,8 +133,8 @@ class Training(ownership.Owner):
                 self.original_backend = self.backend
                 self.backend = ReceiptBackend(self.original_backend, self._initialization, sources, cache_identity)
                 reference = get_recipe(DEFAULT_RECIPE, ema_decay=0.0)
-                if PG_VERSION != "0.16.0" or PG_SOURCE_PROFILE != "release-0.16.0":
-                    raise ValueError("the official ParticleGAN 0.16.0 engine profile is required")
+                if PG_VERSION != "0.18.0" or PG_SOURCE_PROFILE != "release-0.18.0":
+                    raise ValueError("the official ParticleGAN 0.18.0 engine profile is required")
                 self.game = ConditionalParticleGAN(
                     self.backend, prepared, self.critic, conditions=condition, particles=self.backend.network.particles,
                     response_domain="continuous_vector", response_scale=coordinate_scale(prepared),
