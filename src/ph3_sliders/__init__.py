@@ -13,10 +13,16 @@ def _implementation(checkpoint):
     from ph3_native_paired import joint2
     from ph3_native_scoped.util import read_packet
 
-    formulation = read_packet(checkpoint).get("binding", {}).get("formulation")
+    saved = read_packet(checkpoint)
+    formulation = saved.get("binding", {}).get("formulation")
     modules = {JOINT2: joint2, CYCLE28: ph3_native_paired}
     if formulation not in modules:
         raise ValueError("Unknown paired P-H3 formulation")
+    if formulation == JOINT2:
+        from ph3_native_paired import delivery
+
+        if delivery.is_delivery(checkpoint, saved):
+            return delivery
     return modules[formulation]
 
 
@@ -27,7 +33,7 @@ def open_training(host, cache, directory, *, resume=None, **kwargs):
     formulation it was written with, so archived cycle28 FULLs keep cycle28.
     """
     if resume is None:
-        from ph3_native_paired.joint2 import open_training as run
+        from ph3_native_paired.delivery import open_training as run
     else:
         run = _implementation(resume).open_training
     return run(host, cache, directory, resume=resume, **kwargs)

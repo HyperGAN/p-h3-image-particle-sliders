@@ -1,12 +1,14 @@
 from pathlib import Path
+import pytest
 import torch
 
 import scoped_owner_check as fixture
 from particle_sliders.joint2 import pair_condition
 from particle_sliders.backends import PreparedResponse
+from particle_sliders.export_v2 import EXPORT_V2, export_weights, verify_receipt
 from ph3_native_scoped.cache import prepared_digest
 from ph3_native_scoped.native_runtime.bridge import NativeRow
-from ph3_native_scoped.util import equal
+from ph3_native_scoped.util import equal, read_packet
 import ph3_native_paired as cycle28
 from ph3_native_paired import joint2
 from ph3_native_paired.joint2 import PackedCritic, save_prepared_cache
@@ -70,14 +72,25 @@ def test_native_owner_pair_update_full_continue_and_raw_response(tmp_path):
         torch.testing.assert_close(fit.game.evaluate(0), rows[0].neutral, atol=0, rtol=0)
         fit.update()
         saved = fit.save()
+        assert read_packet(saved)["export_policy"] == EXPORT_V2
         fit.update()
         end = fit.game.state_dict()
-        y = fit.game.evaluate(0)
         raw = fit.export(tmp_path / "raw.pt")
+        assert equal(end, fit.game.state_dict())
+        proof = verify_receipt(raw.path)
+        assert proof["full_sha256"] == fit.save().sha256
+        assert proof["completed_steps"] == 2 and proof["validation_examples"] == 0
+        with export_weights(fit.game, groups=["scene", "scene"]):
+            y = fit.game.evaluate(0)
+        entry = fit.entry_FULL
     assert host.adapter is None
     with open_training(host, cache, tmp_path / "resumed", mode="resume", resume=saved, **kwargs) as fit:
         fit.update()
         assert equal(end, fit.game.state_dict())
+        continued = fit.export(tmp_path / "continued.pt")
+        assert equal(read_packet(raw)["network"], read_packet(continued)["network"])
+    with open_training(host, cache, tmp_path / "entry", mode="resume", resume=entry, **kwargs) as fit:
+        assert fit.step == 0 and fit.metadata["export_policy"] == EXPORT_V2
     with open_inference(host, raw, identity=identity, owner_admission=lambda request: True) as use:
         actual = use.response(rows[0].row, strength=1.0)
         torch.testing.assert_close(actual, y, atol=0, rtol=0)
@@ -89,6 +102,23 @@ def test_native_owner_pair_update_full_continue_and_raw_response(tmp_path):
         torch.testing.assert_close(state.image, expected.image)
         torch.testing.assert_close(state.audio, expected.audio)
         assert len(trace["native_timesteps"]) == len(host.timesteps)
+    Path(raw.path + ".export-v2.json").unlink()
+    with pytest.raises(FileNotFoundError, match="export-v2"):
+        open_inference(host, raw, identity=identity, owner_admission=lambda request: True)
+
+
+def test_original_joint2_snapshot_has_no_delivery_policy_on_resume(tmp_path):
+    host = fixture.host_fixture()
+    identity, config = fixture.identity_fixture(), fixture.config_fixture()
+    cache, _ = fixture.cache_fixture(tmp_path, host, config)
+    kwargs = dict(cohort_id="snapshot", identity=identity, config=config, owner_admission=lambda request: True)
+    with joint2.open_training(host, cache, tmp_path / "original", **kwargs) as fit:
+        fit.update()
+        saved = fit.save()
+    with open_training(host, cache, tmp_path / "continued", mode="resume", resume=saved, **kwargs) as fit:
+        assert type(fit) is joint2.Session and fit.step == 1
+        raw = fit.export(tmp_path / "snapshot.pt")
+        assert "export_policy" not in read_packet(raw)
 
 
 def test_archived_cycle28_raw_and_full_keep_their_original_implementation(tmp_path):

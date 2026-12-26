@@ -35,7 +35,13 @@ public rendering or establish control quality. See [learning-rate guidance](LEAR
 [historical portable options](https://github.com/HyperGAN/p-h3-image-particle-sliders/blob/cb6e01ec9357661c7de85ce879908e9a7335b164/docs/finished-output-rate.json) and
 [all32 pairs/40 first image intensities](docs/finished-output-decision.json).
 
-Fresh scoped P-H3 training through `ph3_sliders.open_training` uses `particle-joint2-r16-v1`, the current leaderboard winner, with Particle Sliders core 0.18.1 and ParticleGAN 0.18.1. Archived `anima-2b-v2` (cycle28) paired RAWs still load; an archived FULL resumes with the product revision that wrote it, because a FULL binds the source of its adapter and critic classes (RAW loading is unchanged). The archived 0.18.1 scoped runtime remains available at commit `b2f6981`.
+Fresh scoped P-H3 training through `ph3_sliders.open_training` uses `particle-joint2-r16-v1`, the current leaderboard winner, with Particle Sliders core 0.18.1 and ParticleGAN 0.18.1. Archived `anima-2b-v2` (cycle28) paired RAWs still load. An archived FULL resumes with the product revision that wrote it because it binds the source of the adapter and critic classes. The archived 0.18.1 scoped runtime remains available at commit `b2f6981`.
+
+After training updates, `session.export(path)` saves the complete training
+state and applies Export v2 to the delivered RAW on the packed image and
+audio responses. Keep the adjacent `.export-v2.json` receipt with the RAW.
+The entry snapshots remain unchanged. Keep the entry FULL's `.policy.json`
+companion when moving it. Subsequent FULLs carry their own policy.
 The [scoped native package](backends/ph3-native-scoped/README.md) supports
 fresh RAW-only use with the packed image and audio response
 and the stock Unified v20 formulation. The archived
@@ -119,9 +125,9 @@ config = SessionConfig('ph3-image', 'new-source-cohort', ema_decay=None)
 print(backend('ph3-image').describe(config))  # operations=(), no native allocation
 ```
 
-The common configuration explicitly disables EMA with `ema_decay=None`. Any
-future separately admitted training, evaluation, export and inference must use
-RAW current weights, without weight EMA, checkpoint averaging or EMA comparison.
+The common configuration explicitly disables EMA with `ema_decay=None`.
+Fresh scoped delivery starts from the current RAW weights and applies
+Export v2. Use the delivered adapter for inference and strength selection.
 This policy does not enable a native operation or alter historical evidence.
 
 All six shared operations refuse before validation, PG admission, factory
